@@ -124,9 +124,16 @@ Read [references/atlas-schema.md](references/atlas-schema.md) for the full `atla
      --external-images
    ```
    - Optional: pass `--drift-json ./design-atlas/drift-report.json` to merge raw scanner output into `atlas-data.json` automatically before rendering.
-3. **Visually verify the generated HTML atlas.**
-   - Open `design-atlas.html` in a browser or HTML preview tool, verify that the Mind-Map layout, Screenshots Gallery, Design System & Drift tab, `$impeccable` Reviews tab, Light/Dark switcher, and slide-out Inspector all render cleanly with zero broken images or console errors.
-4. **Deliver the results.**
+3. **Enforce Operate-mode UI craft (no AI-slop reports).**
+   - Prefer `scripts/build_atlas.py` directly rather than hand-rolling ad-hoc HTML.
+   - If you customize or extend the HTML template, follow `$impeccable` Operate-mode standards:
+     - **Restrained studio palette:** Neutral paper/graphite (Light) or carbon/ash (Dark) surfaces with a single interactive accent; reserve semantic color strictly for real pass/fail/warn states — never rainbow pill strips or loud pastel boxes.
+     - **No AI template clichés:** No fake gradient logo squares, no 4-card hero-metric KPI grids (use compact hairline summary strips with `tabular-nums`), no one-sided thick colored card borders (`border-top: 4px solid ...`), no eyebrow kickers above headings, and no Unicode/emoji icons (`⚠`, `◆`, `★`, `▶`) standing in for a drawn 1.5px-stroke SVG icon set.
+     - **Studio chrome & density:** Compact single-row navigation bar + quiet contextual filter/telemetry sub-bar, consistent 1px borders, tight radii (`5–10px`), keyboard shortcuts (`/`, `Esc`, `1–4`, `0`), and themed browser surfaces (`::selection`, `caret-color`, `:focus-visible`, scrollbars).
+4. **Verify mechanically and visually.**
+   - Run `$impeccable`'s detector (`impeccable detect --json ./design-atlas/design-atlas.html`) when available to verify zero mechanical UI smells.
+   - Open `design-atlas.html` in a browser or HTML preview tool and visually inspect Flow Map, Screens, Design System, Reviews, Light/Dark switching, and the Inspector drawer with zero console errors or clipping.
+5. **Deliver the results.**
    - Report executive totals (pages mapped, platforms covered, QA pass/fail, significant parity diffs, component drift counts, `$impeccable` health scores & P0/P1 priorities).
    - Provide clickable links to `design-atlas.html`, `atlas-data.json`, and any updated `DESIGN.md`.
    - Recommend the top prioritized next actions (combining shared-component migrations and `$impeccable` commands).
