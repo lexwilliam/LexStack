@@ -6,7 +6,8 @@ Personal collection of reusable AI agent skills following the [Agent Skills](htt
 
 | Skill | Description |
 |---|---|
-| [`design-atlas`](skills/design-atlas/SKILL.md) | Multi-repo, multi-platform (Web, iOS, Android, React Native, Flutter, Desktop) Design System documentation, full-page visual QA, shared-component consistency & drift auditor, `$impeccable` review integration, and self-contained interactive HTML Mind-Map + Screenshot Atlas generator. |
+| [`design-atlas`](skills/design-atlas/SKILL.md) | Multi-repo, multi-platform (Web, iOS, Android, React Native, Flutter, Desktop) Design System documentation, full-page visual QA, shared-component consistency & drift auditor, `$impeccable` review integration, and self-contained interactive HTML Flow Map + Screenshot Atlas generator. |
+| [`unboring`](skills/unboring/SKILL.md) | Break out of generic first-prompt AI UI templates and invent unforgettable, tactile, physical-world signature moments, interactive toys, and playful micro-physics (thermal receipt slots that rip if yanked, gyro-foil boarding passes snipped by articulated SVG scissors, wax seals, developing Polaroids, split-flap boards) across React Native, Web, SwiftUI, Compose, and Flutter. |
 
 ## Structure
 
@@ -22,16 +23,23 @@ LexStack/
 
 ## Installing Skills
 
-Install all skills from this repo using the Skills CLI:
+Install all skills from this repo globally using the Skills CLI:
 
 ```bash
-npx skills add lexwilliam/LexStack
+npx skills add lexwilliam/LexStack -g
 ```
 
-Or install a specific skill:
+Or install a specific skill globally:
 
 ```bash
-npx skills add lexwilliam/LexStack --skill design-atlas
+npx skills add lexwilliam/LexStack --skill design-atlas -g
+npx skills add lexwilliam/LexStack --skill unboring -g
+```
+
+Update installed skills after pulling new changes:
+
+```bash
+npx skills update -g
 ```
 
 ## Creating a New Skill
